@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Generate a downloadable audio URL from a Microsoft Copilot podcast share link.">
+    <title>Copilot Podcast Downloader</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Copilot Podcast Downloader home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" role="img">
+            <path d="M16 3 27 9v14l-11 6L5 23V9l11-6Z"></path>
+            <path d="M11 18v-4m5 7V11m5 7v-4"></path>
+          </svg>
+        </span>
+        <span>Copilot Podcast Downloader</span>
+      </a>
+      <a class="header-link" href="https://github.com/jetblackrlsh/copilotpodcastdownloader" rel="noreferrer" target="_blank">GitHub</a>
+    </header>
+
+    <main class="app-shell">
+      <section class="tool-panel" aria-labelledby="tool-title">
+        <div class="intro">
+          <h1 id="tool-title">Extract the podcast audio link</h1>
+          <p>Paste a Microsoft Copilot podcast share URL and generate the audio file URL served by Copilot's public share proxy.</p>
+        </div>
+
+        <form class="input-form" id="podcast-form" novalidate>
+          <label for="podcast-url">Paste a Copilot podcast share URL</label>
+          <div class="input-row">
+            <input
+              id="podcast-url"
+              name="podcast-url"
+              type="url"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="https://copilot.microsoft.com/shares/podcasts/mWUcRBf65byF5LrswsdyG"
+              required
+            >
+            <button class="primary-button" type="submit">Generate audio link</button>
+          </div>
+          <p class="example-text">Example: https://copilot.microsoft.com/shares/podcasts/mWUcRBf65byF5LrswsdyG</p>
+        </form>
+
+        <p class="status-line" id="status-line" role="status" aria-live="polite">Waiting for a Copilot podcast share URL.</p>
+
+        <section class="results" id="results" hidden aria-label="Generated podcast audio link">
+          <div class="field-row">
+            <span class="field-label">Podcast share ID</span>
+            <code id="share-id"></code>
+          </div>
+
+          <div class="field-row stacked">
+            <label class="field-label" for="audio-url">Generated audio URL</label>
+            <input id="audio-url" readonly>
+          </div>
+
+          <div class="actions">
+            <a class="action-button filled" id="open-audio" href="#" target="_blank" rel="noreferrer">Open audio</a>
+            <button class="action-button" type="button" id="copy-url">Copy URL</button>
+            <button class="action-button" type="button" id="copy-curl">Copy curl</button>
+          </div>
+
+          <div class="command-block">
+            <div class="command-header">
+              <span>cURL command</span>
+              <button type="button" id="copy-curl-inline">Copy</button>
+            </div>
+            <pre><code id="curl-command"></code></pre>
+          </div>
+        </section>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <h2 id="notes-title">Notes</h2>
+        <ul>
+          <li>This static page does not store pasted URLs or generated links.</li>
+          <li>The browser may open the MP3 player instead of saving the file. Use the generated cURL command for a direct download.</li>
+          <li>If Copilot changes its share URL format or proxy path, this page may need an update.</li>
+        </ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
